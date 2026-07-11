@@ -89,6 +89,7 @@ void updatemarks(){
     int found = 0;
     printf("Enter The name of the student whose marks needs to be updated:\n");
     fgets(SearchName,maxnames,stdin);
+    SearchName[strcspn(SearchName,"\n")] = '\0';
 
     for(int i = 0;i < studentcount;i++){
         if (strcmp(SearchName,names[i]) ==0){
@@ -104,13 +105,10 @@ void updatemarks(){
             found = 1;
             break;
         }
-
-        
-        
     }
 
     if (found == 0){
-            printf("No Results found!/n");
+            printf("No Results found!\n");
         }
 
 }
@@ -121,12 +119,14 @@ void calculateaverage(){
     int found = 0;
     printf("Enter The name of the student whose marks needs to be updated:\n");
     fgets(SearchName,maxnames,stdin);
+    SearchName[strcspn(SearchName,"\n")] = '\0';
 
     for(int i =0;i <studentcount;i++){
         if (strcmp(SearchName,names[i]) ==0){
             int sum=marks[i][0]+marks[i][1]+marks[i][2];
             float avg = sum/3.0;
             printf("Student average:%.2f\n",avg);
+            found =1;
         }
 
         

@@ -4,33 +4,50 @@
 
 //Variables
 #define maxstudents 100
-char names[maxstudents][50];
-int marks[maxstudents][3];
+#define maxnames 50
+#define Subjects 3
+
+char names[maxstudents][maxnames];
+int marks[maxstudents][Subjects];
 
 int studentcount = 0;
 
 void addStudent(){
-    printf("Enter The student name: \n");
-    fgets(names[studentcount],50,stdin);
+
+    if (studentcount < maxstudents){
+    printf("Enter The student name:");
+    fgets(names[studentcount],maxnames,stdin);
     names[studentcount][strcspn(names[studentcount], "\n")] = '\0';
+    
+    for(int i = 0; i <Subjects;i++){
 
-    printf("Enter the Subject 1 mark: \n");
-    scanf("%d", &marks[studentcount][0]);
-
-    printf("Enter the Subject 2 mark: \n");
-    scanf("%d",&marks[studentcount][1]);
-
-    printf("Enter teh Subject 3 mark: \n");
-    scanf("%d", &marks[studentcount][2]);
+        do
+        {
+            printf("Enter the Subject%d mark:",i+1);
+            scanf("%d",&marks[studentcount][i]);
+            
+            if(marks[studentcount][i] >100 || marks[studentcount][i] < 0){
+                printf("Mark must be b/w 0 and 100");
+            }
+    
+        }while (marks[studentcount][i] >100 || marks[studentcount][i] < 0);   
+    }
 
     studentcount++;
+    printf("It has been succesfully added\n");
+    }
+    else{
+        printf("100 Students is the max! No more students can be entered\n");
+    }
 }
 
 void displaystudent(){
     for(int i = 0;i < studentcount;i++){
         printf("name of student:%s\n",names[i]);
-        for (int j = 0; j < 3;j++){
-            printf("Mark:%d ",marks[i][j]);
+        printf("-----------------------\n");
+        for (int j = 0; j < Subjects;j++){
+
+            printf("Subject%d:%d\n",j+1,marks[i][j]);
             
         }
         printf("\n");
@@ -40,10 +57,11 @@ void displaystudent(){
 }
 
 void searchstudent(){
-    char Searchname[50];
+
+    char Searchname[maxnames];
     int found = 0;
     printf("Enter the name of the student to be searched for:");
-    fgets(Searchname,50,stdin);
+    fgets(Searchname,maxnames,stdin);
     Searchname[strcspn(Searchname, "\n")] = '\0';
 
     for(int i =0;i<studentcount;i++){
@@ -51,8 +69,8 @@ void searchstudent(){
             printf("Results found!!\n");
             found =1;
             printf("Name: %s\n",names[i]);
-            for(int j = 0;j<3;j++){
-                printf("%d",marks[i][j]);
+            for(int j = 0;j<Subjects;j++){
+                printf("Subject%d: %d",j+1,marks[i][j]);
                 printf("\n");
             }
             
@@ -67,10 +85,10 @@ void searchstudent(){
 
 void updatemarks(){
 
-    char SearchName[50];
+    char SearchName[maxnames];
     int found = 0;
     printf("Enter The name of the student whose marks needs to be updated:\n");
-    fgets(SearchName,50,stdin);
+    fgets(SearchName,maxnames,stdin);
 
     for(int i = 0;i < studentcount;i++){
         if (strcmp(SearchName,names[i]) ==0){
@@ -87,40 +105,45 @@ void updatemarks(){
             break;
         }
 
-        if (found == 0){
-            printf("No Results found!/n");
-        }
+        
         
     }
 
-    
+    if (found == 0){
+            printf("No Results found!/n");
+        }
+
 }
 
 void calculateaverage(){
     
-    char SearchName[50];
+    char SearchName[maxnames];
     int found = 0;
     printf("Enter The name of the student whose marks needs to be updated:\n");
-    fgets(SearchName,50,stdin);
+    fgets(SearchName,maxnames,stdin);
 
     for(int i =0;i <studentcount;i++){
         if (strcmp(SearchName,names[i]) ==0){
-            int sum=marks[i][0]+marks[i][1]+marks[2];
-            float avg = sum/3;
-            printf("Student average:%d",avg);
+            int sum=marks[i][0]+marks[i][1]+marks[i][2];
+            float avg = sum/3.0;
+            printf("Student average:%.2f\n",avg);
         }
 
-        if (found == 0){
+        
+    }
+
+    if (found == 0){
             printf("No Results found!/n");
-        }
     }
 }
 
-int main(){
+void Menu(){
     //Menu
     while (1){
         char choice;
-        printf("############-Welcome to the Portal-############\n");
+        printf("############################\n");
+        printf("    Welcome to the Portal\n");
+        printf("############################\n");
         printf("1.Add student info\n");
         printf("2.Display Student info\n");
         printf("3.Search student\n");
@@ -153,7 +176,11 @@ int main(){
         else{
             printf("Wrong option please try again!\n");
         }
-    
+    }
 }
+int main(){
+
+    Menu();
+    
     return 0;
 }
